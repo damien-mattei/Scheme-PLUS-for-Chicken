@@ -48,7 +48,21 @@ sweet-expressions (SRFI 110) : see <a href="#sweet-expressions">Sweet-expression
 
 <h3>Requirements and build</h3>
 <p>CHICKEN 6.1 (developed and tested with CHICKEN 6.1.0 under <b>Linux</b>) , with the eggs srfi-1 , srfi-13 , srfi-69 and
-matchable :</p>
+matchable.</p>
+<p><b>Installation as an egg</b> (the egg scheme-plus , described by <a href="scheme-plus.egg">scheme-plus.egg</a>) : in
+the directory of Scheme+ for CHICKEN ,</p>
+<pre>
+chicken-install
+</pre>
+<p>installs the eggs it needs (srfi-1 , srfi-13 , srfi-69 , matchable) , compiles the libraries of Scheme+ , of the
+parsers and of SRFI 110 , and installs them in the repository of CHICKEN , with the two parsers
+curly-infix2prefix4chicken and sweet-infix2prefix4chicken beside csi and csc (2 to 3 minutes). Then
+<code>(import (Scheme+))</code> works in any program , without CHICKEN_REPOSITORY_PATH , and the parsers are in the PATH
+of CHICKEN. <b>chicken-install -test</b> also runs the tests with the installed egg (tests/run.scm : they pass when the
+failed checks are the 3 known differences of CHICKEN , see Tests). <b>chicken-uninstall scheme-plus</b> removes it.
+make egg-file writes scheme-plus.egg again from the Makefile and the imports of the files (make-egg.scm) ; make does it
+when they change.</p>
+<p><b>Or the build in the directory</b> , without installation , with the eggs installed before :</p>
 <pre>
 chicken-install srfi-1 srfi-13 srfi-69 matchable
 </pre>
@@ -67,7 +81,7 @@ export CHICKEN_REPOSITORY_PATH=&lt;directory of Scheme+ for CHICKEN&gt;/lib:$(ch
 
 <h3>Converting and running a program</h3>
 <p><b>The programs are converted by the parser curly-infix2prefix4chicken</b> , then run by csi or compiled by csc ,
-CHICKEN_REPOSITORY_PATH set as above :</p>
+CHICKEN_REPOSITORY_PATH set as above (with the egg installed : the parser of the PATH , and nothing to set) :</p>
 <pre>
 &lt;directory of Scheme+ for CHICKEN&gt;/curly-infix2prefix4chicken program+.scm &gt; program.scm
 csi -s program.scm
@@ -253,7 +267,9 @@ the sweet-expression reader of the <a href="https://sourceforge.net/p/readable/c
 difference of the read of CHICKEN , that reads the expected result (hi \\) with an escape ; in the mode of Scheme+ 448
 pass , the 7 others are the curly brackets read as infix with precedence , as in Guile and Kawa) ;
 <b>make test-compiled</b> (tests/run-tests.sh --compiled) compiles each converted test by csc and runs it ,
-<b>make test-O3</b> and <b>make test-O5</b> (tests/run-tests.sh --O3 , --O5) compile it by csc -O3 , csc -O5.
+<b>make test-O3</b> and <b>make test-O5</b> (tests/run-tests.sh --O3 , --O5) compile it by csc -O3 , csc -O5 ;
+tests/run-tests.sh --egg (with any of these options) uses the installed egg instead of lib/ and the parsers of the
+directory.
 CHICKEN 6 has no SRFI 64 in its core : the checks of rackunit are counted by tests/rackunit.scm , each failed check is
 displayed with its expected and actual values. 724 checks : 721 pass , the 3 others are known differences of CHICKEN with
 Racket : 2 inexact results ((sin 0) is 0.0) , 1 set! that defines a name. The same with csc -O3. With csc -O5 , 714
@@ -268,7 +284,7 @@ directory of examples the converted files are in output_files_directory/ , the c
 libraries_directory/ and the compiled programs in the directory. The programs are compiled by csc -O5 and the libraries
 by -O5 without -block (PROGRAM_CSC_OPTIONS and LIBRARY_CSC_OPTIONS in common.mk ; <code>make PROGRAM_CSC_OPTIONS=-O3
 LIBRARY_CSC_OPTIONS=-O3</code> keeps the checks of types of CHICKEN ; not CSC_OPTIONS , the environment variable that
-csc reads).</p>
+csc reads). <b>make EGG=yes</b> builds them with the installed egg (its parsers in the PATH , no lib/).</p>
 <ul>
 <li><a href="examples/SssDyna%2B.scm">SssDyna+.scm</a> : the subset sum problem by dynamic programming (an array of
 SRFI 25) , <b>make sssdyna</b> (compiled) or <b>make sssdyna-script</b> (csi).</li>

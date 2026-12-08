@@ -5,21 +5,41 @@
 # the default optimizations of csc ; --O3 , --O5 : csc -O3 , csc -O5 , the -O5 of the examples , with -block) ;
 # the failed checks are printed (tests/rackunit.scm) , then the counts of each test. Then the test suite of the
 # sweet-expression reader (run-sweet-testsuite.scm , by csi) when all the tests are run.
-# The libraries must be built before (make in the directory of Scheme+ for CHICKEN).
-# Usage : tests/run-tests.sh [--compiled | --O3 | --O5] [name ...]   (default : all the tests)
+# The libraries must be built before (make in the directory of Scheme+ for CHICKEN) ; with --egg , the egg of Scheme+
+# installed (chicken-install) is used instead : its libraries in the repositories of CHICKEN (CHICKEN_REPOSITORY_PATH ,
+# or the default one) , its parsers in the PATH (tests/run.scm : chicken-install -test).
+# Usage : tests/run-tests.sh [--egg] [--compiled | --O3 | --O5] [name ...]   (default : all the tests)
 R=$(cd "$(dirname "$0")/.." && pwd)
-export CHICKEN_REPOSITORY_PATH=$R/lib:$(chicken-install -repository)
+egg=no
 compiled=no
 csc_options=
-case "$1" in
-  --compiled) compiled=yes; shift ;;
-  --O3) compiled=yes; csc_options=-O3; shift ;;
-  --O5) compiled=yes; csc_options=-O5; shift ;;
-esac
+while true; do
+  case "$1" in
+    --egg) egg=yes; shift ;;
+    --compiled) compiled=yes; shift ;;
+    --O3) compiled=yes; csc_options=-O3; shift ;;
+    --O5) compiled=yes; csc_options=-O5; shift ;;
+    *) break ;;
+  esac
+done
 OUT=$(mktemp -d)
-# the library (tests rackunit) , compiled in lib/ when its source is newer
-if [ ! -f $R/lib/tests.rackunit.so ] || [ $R/tests/rackunit.scm -nt $R/lib/tests.rackunit.so ]; then
-  (cd $R/lib && csc -s -J ../tests/rackunit.scm -o tests.rackunit.so) || exit 1
+if [ $egg = yes ]; then
+  # the library (tests rackunit) compiled in a temporary directory , before the repositories of the egg
+  TESTLIB=$OUT/lib
+  mkdir -p $TESTLIB
+  export CHICKEN_REPOSITORY_PATH=$TESTLIB:${CHICKEN_REPOSITORY_PATH:-$(chicken-install -repository)}
+  PARSERS=
+  for p in curly-infix2prefix4chicken sweet-infix2prefix4chicken; do
+    command -v $p > /dev/null || { echo "$p : not found in the PATH (the egg of Scheme+ installed ?)"; exit 1; }
+  done
+else
+  TESTLIB=$R/lib
+  export CHICKEN_REPOSITORY_PATH=$R/lib:$(chicken-install -repository)
+  PARSERS=$R/
+fi
+# the library (tests rackunit) , compiled when its source is newer
+if [ ! -f $TESTLIB/tests.rackunit.so ] || [ $R/tests/rackunit.scm -nt $TESTLIB/tests.rackunit.so ]; then
+  (cd $TESTLIB && csc -s -J $R/tests/rackunit.scm -o tests.rackunit.so) || exit 1
 fi
 names="$*"
 all=no
@@ -27,7 +47,7 @@ all=no
 status=0
 for n in $names; do
   case $n in *-sweet) parser=sweet-infix2prefix4chicken ;; *) parser=curly-infix2prefix4chicken ;; esac
-  if ! $R/$parser $R/tests/$n+.scm > $OUT/$n.scm 2> $OUT/$n.err; then
+  if ! $PARSERS$parser $R/tests/$n+.scm > $OUT/$n.scm 2> $OUT/$n.err; then
     echo "$n : conversion failed" ; tail -5 $OUT/$n.err ; status=1 ; continue
   fi
   if [ $compiled = yes ]; then

@@ -29,9 +29,23 @@ PROGRAM_CSC_OPTIONS=-O5
 LIBRARY_CSC_OPTIONS=-O4 -disable-interrupts -no-trace -no-lambda-info
 
 # the converters of Scheme+ for CHICKEN (compiled by make in the directory of Scheme+ for CHICKEN) : the files
-# *-sweet+.scm are written in sweet-expressions (SRFI 110)
+# *-sweet+.scm are written in sweet-expressions (SRFI 110).
+# make EGG=yes : the egg of Scheme+ installed (chicken-install) instead of the directory SCHEME_PLUS_FOR_CHICKEN : its
+# parsers in the PATH , its libraries in the repositories of CHICKEN.
+ifeq ($(EGG),yes)
+PARSER=curly-infix2prefix4chicken
+SWEET_PARSER=sweet-infix2prefix4chicken
+# no file to depend on
+PARSER_FILE=
+SWEET_PARSER_FILE=
+SCHEME_PLUS_LIBRARIES=
+else
 PARSER=$(SCHEME_PLUS_FOR_CHICKEN)/curly-infix2prefix4chicken
 SWEET_PARSER=$(SCHEME_PLUS_FOR_CHICKEN)/sweet-infix2prefix4chicken
+PARSER_FILE=$(PARSER)
+SWEET_PARSER_FILE=$(SWEET_PARSER)
+SCHEME_PLUS_LIBRARIES=$(abspath $(SCHEME_PLUS_FOR_CHICKEN)/lib):
+endif
 
 # sub directory where the converted files are written
 MODULE_DIRECTORY=output_files_directory
@@ -39,8 +53,9 @@ MODULE_DIRECTORY=output_files_directory
 # sub directory where the libraries of the directory are compiled
 LIBRARIES_DIRECTORY=libraries_directory
 
-# the libraries of Scheme+ , of this directory , and the eggs
-export CHICKEN_REPOSITORY_PATH:=$(abspath $(SCHEME_PLUS_FOR_CHICKEN)/lib):$(abspath $(LIBRARIES_DIRECTORY)):$(shell chicken-install -repository)
+# the libraries of Scheme+ (unless EGG=yes) , of this directory , and the eggs (the repositories of CHICKEN_REPOSITORY_PATH
+# when it is set , else the default one)
+export CHICKEN_REPOSITORY_PATH:=$(SCHEME_PLUS_LIBRARIES)$(abspath $(LIBRARIES_DIRECTORY)):$(or $(CHICKEN_REPOSITORY_PATH),$(shell chicken-install -repository))
 
 SOURCES=$(wildcard *+.scm)
 
@@ -57,11 +72,11 @@ $(MODULE_DIRECTORY) $(LIBRARIES_DIRECTORY):
 .DELETE_ON_ERROR:
 
 # a file in sweet-expressions (the rule with the shorter stem is chosen by make)
-$(MODULE_DIRECTORY)/%-sweet+.scm: %-sweet+.scm $(SWEET_PARSER) | $(MODULE_DIRECTORY)
+$(MODULE_DIRECTORY)/%-sweet+.scm: %-sweet+.scm $(SWEET_PARSER_FILE) | $(MODULE_DIRECTORY)
 	@echo CONVERTING $< :
 	$(SWEET_PARSER) $< > $@
 
-$(MODULE_DIRECTORY)/%+.scm: %+.scm $(PARSER) | $(MODULE_DIRECTORY)
+$(MODULE_DIRECTORY)/%+.scm: %+.scm $(PARSER_FILE) | $(MODULE_DIRECTORY)
 	@echo CONVERTING $< :
 	$(PARSER) $< > $@
 

@@ -1,0 +1,523 @@
+;; scheme-plus.egg : the egg of Scheme+ for CHICKEN , for chicken-install.
+;; Written by make egg-file (make-egg.scm) from the Makefile and the imports of the files : do not edit.
+
+((synopsis
+   "Scheme+ : curly infix with precedence , square brackets , assignment and definition operators , overloading , type annotation")
+ (version "21.1")
+ (author "Damien Mattei")
+ (license "GPL-3")
+ (category lang-exts)
+ (dependencies (chicken "6.0.0") srfi-1 srfi-13 srfi-69 matchable)
+ (component-options (linkage dynamic) (csc-options "-O2" "-d2"))
+ (components
+   (extension Scheme+.chicken-compat (source "Scheme+/chicken-compat.scm"))
+   (extension
+     Scheme+.syntax-case-expander
+     (source "Scheme+/syntax-case-expander.scm"))
+   (extension
+     Scheme+.syntax-case
+     (source "Scheme+/syntax-case.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.syntax-case-expander))
+   (extension
+     Scheme+.defvar
+     (source "Scheme+/defvar.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.syntax-case))
+   (extension
+     Scheme+.alternating-parameters
+     (source "Scheme+/alternating-parameters.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.atom
+     (source "Scheme+/atom.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.bitwise
+     (source "Scheme+/bitwise.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.block
+     (source "Scheme+/block.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.condx
+     (source "Scheme+/condx.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.conjunction
+     (source "Scheme+/conjunction.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.declare
+     (source "Scheme+/declare.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.disjunction
+     (source "Scheme+/disjunction.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.exponential
+     (source "Scheme+/exponential.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.exponentiation
+     (source "Scheme+/exponentiation.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.factorial
+     (source "Scheme+/factorial.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.flonum-fixnum
+     (source "Scheme+/flonum-fixnum.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.increment
+     (source "Scheme+/increment.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.insert
+     (source "Scheme+/insert.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.int
+     (source "Scheme+/int.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.list
+     (source "Scheme+/list.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.little-greater-or-equal
+     (source "Scheme+/little-greater-or-equal.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.map-nested
+     (source "Scheme+/map-nested.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.modulo
+     (source "Scheme+/modulo.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.multiply
+     (source "Scheme+/multiply.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.not-equal
+     (source "Scheme+/not-equal.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.overload
+     (source "Scheme+/overload.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.syntax-case))
+   (extension
+     Scheme+.recursive-apply
+     (source "Scheme+/recursive-apply.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.replace
+     (source "Scheme+/replace.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.return
+     (source "Scheme+/return.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.set-values-plus
+     (source "Scheme+/set-values-plus.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.slice
+     (source "Scheme+/slice.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.source-locations
+     (source "Scheme+/source-locations.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.square-and-cubic-root
+     (source "Scheme+/square-and-cubic-root.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.syntax
+     (source "Scheme+/syntax.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.when-unless
+     (source "Scheme+/when-unless.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.while-do
+     (source "Scheme+/while-do.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     Scheme+.for-next-step
+     (source "Scheme+/for-next-step.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.increment
+       Scheme+.return))
+   (extension
+     Scheme+.lambda+
+     (source "Scheme+/lambda+.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.return))
+   (extension
+     Scheme+.def-function
+     (source "Scheme+/def-function.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.return))
+   (extension
+     Scheme+.defun
+     (source "Scheme+/defun.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.return))
+   (extension
+     Scheme+.operators-list
+     (source "Scheme+/operators-list.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.syntax
+       Scheme+.map-nested))
+   (extension
+     Scheme+.infix
+     (source "Scheme+/infix.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.syntax))
+   (extension
+     Scheme+.if-parser
+     (source "Scheme+/if-parser.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.declare
+       Scheme+.insert
+       Scheme+.syntax))
+   (extension
+     Scheme+.range
+     (source "Scheme+/range.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.for-next-step))
+   (extension
+     Scheme+.array
+     (source "Scheme+/array.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.for-next-step))
+   (extension
+     Scheme+.superscript
+     (source "Scheme+/superscript.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.def-function
+       Scheme+.operators-list))
+   (extension
+     Scheme+.program-type
+     (source "Scheme+/program-type.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.def-function
+       Scheme+.operators-list
+       Scheme+.syntax))
+   (extension
+     Scheme+.operators
+     (source "Scheme+/operators.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.syntax
+       Scheme+.operators-list
+       Scheme+.multiply
+       Scheme+.not-equal
+       Scheme+.little-greater-or-equal))
+   (extension
+     Scheme+.if-then-else
+     (source "Scheme+/if-then-else.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.declare
+       Scheme+.insert
+       Scheme+.syntax
+       Scheme+.if-parser))
+   (extension
+     Scheme+.type
+     (source "Scheme+/type.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.operators))
+   (extension
+     Scheme+.superscript-parser
+     (source "Scheme+/superscript-parser.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.superscript
+       Scheme+.def-function
+       Scheme+.operators))
+   (extension
+     Scheme+.plus-minus-parser
+     (source "Scheme+/plus-minus-parser.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.def-function
+       Scheme+.operators
+       Scheme+.condx))
+   (extension
+     Scheme+.parser-declarations
+     (source "Scheme+/parser-declarations.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.operators-list
+       Scheme+.operators))
+   (extension
+     Scheme+.n-arity
+     (source "Scheme+/n-arity.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.operators))
+   (extension
+     Scheme+.infix-prefix
+     (source "Scheme+/infix-prefix.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.operators
+       Scheme+.superscript
+       Scheme+.condx
+       Scheme+.def-function
+       Scheme+.program-type
+       Scheme+.syntax))
+   (extension
+     Scheme+.infix-prefix-postfix
+     (source "Scheme+/infix-prefix-postfix.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.operators
+       Scheme+.superscript
+       Scheme+.condx
+       Scheme+.def-function
+       Scheme+.program-type
+       Scheme+.syntax
+       Scheme+.operators-list))
+   (extension
+     Scheme+.in-equalities
+     (source "Scheme+/in-equalities.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.alternating-parameters
+       Scheme+.operators
+       Scheme+.insert
+       Scheme+.def-function
+       Scheme+.list
+       Scheme+.conjunction))
+   (extension
+     Scheme+.pratt-infix-parser
+     (source "Scheme+/pratt-infix-parser.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.in-equalities
+       Scheme+.operators
+       Scheme+.operators-list
+       Scheme+.syntax))
+   (extension
+     Scheme+.infix-with-precedence-to-prefix
+     (source "Scheme+/infix-with-precedence-to-prefix.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.syntax
+       Scheme+.operators-list
+       Scheme+.operators
+       Scheme+.def-function
+       Scheme+.alternating-parameters
+       Scheme+.superscript-parser
+       Scheme+.block
+       Scheme+.infix-prefix-postfix
+       Scheme+.plus-minus-parser
+       Scheme+.atom
+       Scheme+.in-equalities
+       Scheme+.n-arity
+       Scheme+.recursive-apply
+       Scheme+.superscript
+       Scheme+.pratt-infix-parser))
+   (extension
+     Scheme+.parse-square-brackets
+     (source "Scheme+/parse-square-brackets.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.def-function
+       Scheme+.declare
+       Scheme+.block
+       Scheme+.syntax
+       Scheme+.slice
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.insert
+       Scheme+.infix-prefix-postfix
+       Scheme+.list))
+   (extension
+     Scheme+.nfx
+     (source "Scheme+/nfx.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.exponentiation
+       Scheme+.multiply
+       Scheme+.def-function))
+   (extension
+     Scheme+.care-of-quotes
+     (source "Scheme+/care-of-quotes.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.source-locations
+       Scheme+.operators))
+   (extension
+     Scheme+.bracket-apply
+     (source "Scheme+/bracket-apply.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.parse-square-brackets
+       Scheme+.for-next-step
+       Scheme+.array
+       Scheme+.slice
+       Scheme+.overload
+       Scheme+.block
+       Scheme+.syntax-case))
+   (extension
+     Scheme+.repeat-until
+     (source "Scheme+/repeat-until.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.nfx))
+   (extension
+     Scheme+.def
+     (source "Scheme+/def.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.nfx
+       Scheme+.return))
+   (extension
+     Scheme+.def-nfx
+     (source "Scheme+/def-nfx.scm")
+     (component-dependencies Scheme+.chicken-compat Scheme+.nfx))
+   (extension
+     Scheme+.assignment
+     (source "Scheme+/assignment.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.operators
+       Scheme+.parse-square-brackets
+       Scheme+.for-next-step
+       Scheme+.array
+       Scheme+.slice
+       Scheme+.declare
+       Scheme+.block
+       Scheme+.def-function
+       Scheme+.defvar
+       Scheme+.bracket-apply
+       Scheme+.overload
+       Scheme+.syntax-case))
+   (extension
+     Scheme+
+     (source "Scheme+.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.def
+       Scheme+.defun
+       Scheme+.defvar
+       Scheme+.def-nfx
+       Scheme+.declare
+       Scheme+.block
+       Scheme+.return
+       Scheme+.lambda+
+       Scheme+.slice
+       Scheme+.bracket-apply
+       Scheme+.assignment
+       Scheme+.nfx
+       Scheme+.if-then-else
+       Scheme+.for-next-step
+       Scheme+.condx
+       Scheme+.while-do
+       Scheme+.repeat-until
+       Scheme+.not-equal
+       Scheme+.exponentiation
+       Scheme+.bitwise
+       Scheme+.modulo
+       Scheme+.multiply
+       Scheme+.little-greater-or-equal
+       Scheme+.conjunction
+       Scheme+.disjunction
+       Scheme+.square-and-cubic-root
+       Scheme+.int
+       Scheme+.overload
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.operators-list
+       Scheme+.factorial
+       Scheme+.parser-declarations
+       Scheme+.type
+       Scheme+.flonum-fixnum
+       Scheme+.range))
+   (extension
+     SRFI-105.scheme-types
+     (source "SRFI-105/scheme-types.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     SRFI-105.racket-types
+     (source "SRFI-105/racket-types.scm")
+     (component-dependencies Scheme+.chicken-compat))
+   (extension
+     SRFI-105.SRFI-105-curly-infix
+     (source "SRFI-105/SRFI-105-curly-infix.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.nfx
+       Scheme+.condx
+       Scheme+.alternating-parameters
+       Scheme+.operators
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.source-locations
+       Scheme+.operators-list
+       Scheme+.parser-declarations
+       Scheme+.care-of-quotes
+       Scheme+.superscript
+       Scheme+.type))
+   (extension
+     SRFI-105.annot+
+     (source "SRFI-105/annot+.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+
+       Scheme+.operators
+       Scheme+.type
+       Scheme+.source-locations
+       SRFI-105.scheme-types
+       SRFI-105.racket-types
+       Scheme+.parse-square-brackets))
+   (extension SRFI-105.chicken-types (source "SRFI-105/chicken-types.scm"))
+   (extension
+     SRFI-105.parser-common
+     (source "SRFI-105/parser-common.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       SRFI-105.annot+
+       SRFI-105.chicken-types))
+   (extension SRFI-105.chicken-writer (source "SRFI-105/chicken-writer.scm"))
+   (extension
+     SRFI-110.kernel
+     (source "SRFI-110/kernel.scm")
+     (component-dependencies
+       Scheme+.chicken-compat
+       Scheme+.nfx
+       Scheme+.condx
+       Scheme+.alternating-parameters
+       Scheme+.operators
+       Scheme+.infix-with-precedence-to-prefix
+       Scheme+.operators-list
+       Scheme+.parser-declarations
+       Scheme+.care-of-quotes
+       Scheme+.superscript
+       Scheme+.type
+       Scheme+.source-locations
+       SRFI-105.SRFI-105-curly-infix))
+   (program
+     curly-infix2prefix4chicken
+     (component-dependencies
+       SRFI-105.SRFI-105-curly-infix
+       SRFI-105.annot+
+       SRFI-105.parser-common
+       Scheme+.parser-declarations
+       Scheme+.care-of-quotes
+       SRFI-105.chicken-writer))
+   (program
+     sweet-infix2prefix4chicken
+     (component-dependencies
+       SRFI-110.kernel
+       SRFI-105.annot+
+       SRFI-105.parser-common
+       Scheme+.parser-declarations
+       Scheme+.care-of-quotes
+       SRFI-105.chicken-writer))))

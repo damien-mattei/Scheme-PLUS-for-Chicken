@@ -10,6 +10,9 @@
 # make test-compiled : the same , each test compiled by csc (tests/run-tests.sh --compiled)
 # make test-O3 , make test-O5 : the same , compiled by csc -O3 , csc -O5 (tests/run-tests.sh --O3 , --O5)
 # make examples  : converts and compiles the examples (examples/Makefile)
+# make egg-file  : writes scheme-plus.egg , the description of the egg of Scheme+ for CHICKEN (for chicken-install) ,
+#                  from ORDER , PARSER_ORDER and the imports of each file (make-egg.scm) ; make writes it again when
+#                  they change
 # make clean     : removes lib/ and the parsers , and the files made in examples/
 # A program uses then the libraries of lib/ with :
 #   export CHICKEN_REPOSITORY_PATH=<this directory>/lib:$(chicken-install -repository)
@@ -45,7 +48,10 @@ SWEET_LIBRARY=$(LIB)/SRFI-110.kernel.so
 
 SWEET_PARSER=sweet-infix2prefix4chicken
 
-all: $(LIBRARIES) $(LIB)/Scheme+.so $(PARSER_LIBRARIES) $(PARSER) $(SWEET_LIBRARY) $(SWEET_PARSER)
+# the description of the egg (chicken-install)
+EGG=scheme-plus.egg
+
+all: $(LIBRARIES) $(LIB)/Scheme+.so $(PARSER_LIBRARIES) $(PARSER) $(SWEET_LIBRARY) $(SWEET_PARSER) $(EGG)
 
 # each library depends on its source and on the library compiled before it : a change recompiles the libraries after it
 previous:=
@@ -79,6 +85,13 @@ $(SWEET_PARSER): $(SWEET_PARSER).scm $(SWEET_LIBRARY) $(PARSER_LIBRARIES)
 	@echo COMPILING $< :
 	cd $(LIB) && $(CSC) ../$< -o ../$(SWEET_PARSER)
 
+$(EGG): Makefile make-egg.scm Scheme+.scm $(patsubst %,Scheme+/%.scm,$(ORDER)) \
+	$(patsubst %,SRFI-105/%.scm,$(PARSER_ORDER)) SRFI-110/kernel.scm $(PARSER).scm $(SWEET_PARSER).scm
+	@echo WRITING $(EGG) :
+	csi -s make-egg.scm $(ORDER) -- $(PARSER_ORDER) > $(EGG).tmp && mv $(EGG).tmp $(EGG)
+
+egg-file: $(EGG)
+
 test: all
 	tests/run-tests.sh
 
@@ -98,4 +111,4 @@ clean:
 	rm -rf $(LIB) $(PARSER) $(SWEET_PARSER)
 	$(MAKE) -C examples clean
 
-.PHONY: all test test-compiled test-O3 test-O5 examples clean
+.PHONY: all test test-compiled test-O3 test-O5 examples egg-file clean

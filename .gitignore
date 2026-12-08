@@ -9,3 +9,11 @@ examples/retropropagation-v2/exo_retropropagationNhidden_layers_matrix_v2_by_vec
 examples/retropropagation-v3/exo_retropropagationNhidden_layers_matrix_v3_by_vectors4chicken
 parsed_files_directory/
 examples/example-sweet
+# the files made by chicken-install (the egg , scheme-plus.egg) in this directory , and by make egg-file
+*.so
+*.import.scm
+*.build.sh
+*.install.sh
+*.link
+*.static.o
+scheme-plus.egg.tmp
