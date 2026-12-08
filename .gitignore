@@ -1,0 +1,11 @@
+lib/
+*~
+curly-infix2prefix4chicken
+sweet-infix2prefix4chicken
+output_files_directory/
+libraries_directory/
+examples/SssDyna
+examples/retropropagation-v2/exo_retropropagationNhidden_layers_matrix_v2_by_vectors4chicken
+examples/retropropagation-v3/exo_retropropagationNhidden_layers_matrix_v3_by_vectors4chicken
+parsed_files_directory/
+examples/example-sweet
