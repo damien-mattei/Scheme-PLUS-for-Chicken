@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 21.1 for CHICKEN Scheme<br>
+          style="color: #999999;"> <font size="+2">version 21.1.1 for CHICKEN Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -27,6 +27,12 @@
     <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html" target="_blank">documentation of Scheme+ for Racket</a>.
     The differences are listed below (mainly : &lt;- and := only assign , a variable is defined with &lt;+ , the programs
     are converted by a parser before CHICKEN runs or compiles them , and the libraries of Scheme+ must be compiled).</p>
+
+<h2><u>Version 21.1.1:</u></h2>
+<p>The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (<code>let*</code> in
+<code>process-char</code> , the character read before the rest in <code>read-until-delim</code> of SRFI 105) : the order of
+evaluation of the arguments of a call and of the inits of a <code>let</code> is not specified in Scheme. The results are
+the same with CHICKEN , that evaluates them from left to right.</p>
 
 <h2><u>Version 21.1:</u></h2>
 <p>The first version of Scheme+ for CHICKEN Scheme , at the level of

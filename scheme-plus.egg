@@ -3,7 +3,7 @@
 
 ((synopsis
    "Scheme+ : curly infix with precedence , square brackets , assignment and definition operators , overloading , type annotation")
- (version "21.1")
+ (version "21.1.1")
  (author "Damien Mattei")
  (license "GPL-3")
  (category lang-exts)
