@@ -4,3 +4,4 @@
 (uri targz "https://github.com/damien-mattei/Scheme-PLUS-for-Chicken/tarball/v{egg-release}")
 (release "21.1")
 (release "21.1.1")
+(release "21.1.2")

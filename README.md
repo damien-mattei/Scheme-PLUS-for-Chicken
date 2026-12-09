@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 21.1.1 for CHICKEN Scheme<br>
+          style="color: #999999;"> <font size="+2">version 21.1.2 for CHICKEN Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,6 +28,12 @@
     The differences are listed below (mainly : &lt;- and := only assign , a variable is defined with &lt;+ , the programs
     are converted by a parser before CHICKEN runs or compiles them , and the libraries of Scheme+ must be compiled).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Guile" target="_blank">Guile</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a>.</p>
+
+<h2><u>Version 21.1.2:</u></h2>
+<p>The reader of SRFI 110 (<code>SRFI-110/kernel.scm</code>) reads the characters of a port in a fixed order in three
+more places : the digits of a number (<code>read-digits</code>) , the escape <code>\x...;</code> of a symbol
+(<code>read-symbol-elements</code>) and the indentation characters (<code>accumulate-ichar</code>) , each one read before
+the rest. The results are the same with CHICKEN , that evaluates the arguments of a call from left to right.</p>
 
 <h2><u>Version 21.1.1:</u></h2>
 <p>The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (<code>let*</code> in

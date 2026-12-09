@@ -19,7 +19,7 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-;; version 21.1.1
+;; version 21.1.2
 
 ;; use: (import (Scheme+))
 
@@ -313,7 +313,7 @@
 
 
   ;; CHICKEN : the version of Scheme+ (in Racket it is read in info.rkt)
-  (define version "21.1.1")
+  (define version "21.1.2")
 
   (define verbose #f) ; otherwise make garbage in curly-infix2prefix4racket
   
