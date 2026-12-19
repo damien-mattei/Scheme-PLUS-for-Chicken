@@ -40,7 +40,7 @@
 	(except (chicken base) foldl unless when)
 	(chicken syntax)
 	(Scheme+ chicken-compat)
-	(only (SRFI-105 annot+) annot init-annot-data remove-types-and-annotation-markers insert-top-level-markers-in-module)
+	(only (SRFI-105 annot+) annot-and-loops init-annot-data remove-types-and-annotation-markers insert-top-level-markers-in-module)
 	(only (srfi 13) string-contains string-index string-index-right string-prefix?)
 	(only (srfi 69) make-hash-table)
 	(only (srfi 1) filter any every last-pair)
@@ -89,7 +89,7 @@
   (define (imports) (if no-final? '() (chicken-imports))) ; after the final pass
   (define (annotate body-forms)
     (init-annot-data ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)
-    (let ((annotated (annot `(module aschemeplusprogram chicken ,@body-forms)
+    (let ((annotated (annot-and-loops `(module aschemeplusprogram chicken ,@body-forms)
 			    ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))
       (final-pass (cdddr annotated)))) ; remove the envelope : keep the forms
   (define (module-form? f) (and (list? f) (pair? f) (eq? (car f) 'module) (pair? (cdr f)) (pair? (cddr f))))
@@ -97,7 +97,7 @@
   (cond ((null? forms) '()) ; only pragmas , no code
 	((and annot-on-read? (null? (cdr forms)) (module-form? (car forms)))
 	 (init-annot-data ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)
-	 (let ((annotated (annot (car forms) ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))
+	 (let ((annotated (annot-and-loops (car forms) ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))
 	   (list `(,(car annotated) ,(cadr annotated) ,(caddr annotated) ,@(final-pass (cdddr annotated))))))
 	(annot-on-read?
 	 (if (and (null? (cdr forms)) (library-form? (car forms)))

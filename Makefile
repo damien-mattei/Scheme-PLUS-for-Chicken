@@ -37,7 +37,7 @@ ORDER=chicken-compat syntax-case-expander syntax-case defvar alternating-paramet
 LIBRARIES=$(patsubst %,$(LIB)/Scheme+.%.so,$(ORDER))
 
 # the libraries of the parser (SRFI 105) , in the order of their dependencies
-PARSER_ORDER=scheme-types racket-types SRFI-105-curly-infix annot+ chicken-types parser-common chicken-writer
+PARSER_ORDER=scheme-types racket-types loops SRFI-105-curly-infix annot+ chicken-types parser-common chicken-writer
 
 PARSER_LIBRARIES=$(patsubst %,$(LIB)/SRFI-105.%.so,$(PARSER_ORDER))
 

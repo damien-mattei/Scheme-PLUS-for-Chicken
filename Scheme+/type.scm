@@ -36,6 +36,8 @@
 	all-numbers?
 	ANNOTATION-ON
 	ANNOTATION-OFF
+	LOOPS-ON
+	LOOPS-OFF
 	:print-type
 	is-print-type?
 	ℕ
@@ -246,6 +248,8 @@
 
 	(define ANNOTATION-ON 'ANNOTATION-ON)
 	(define ANNOTATION-OFF 'ANNOTATION-OFF)
+	(define LOOPS-ON 'LOOPS-ON) ; the pragmas of the translation of the loops (SRFI-105 loops)
+	(define LOOPS-OFF 'LOOPS-OFF)
 
   ) ; end begin
 ) ; end library

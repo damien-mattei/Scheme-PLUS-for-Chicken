@@ -3,7 +3,7 @@
 
 ((synopsis
    "Scheme+ : curly infix with precedence , square brackets , assignment and definition operators , overloading , type annotation")
- (version "22.0")
+ (version "22.1")
  (author "Damien Mattei")
  (license "GPL-3")
  (category lang-exts)
@@ -449,6 +449,7 @@
      SRFI-105.racket-types
      (source "SRFI-105/racket-types.scm")
      (component-dependencies Scheme+.chicken-compat))
+   (extension SRFI-105.loops (source "SRFI-105/loops.scm"))
    (extension
      SRFI-105.SRFI-105-curly-infix
      (source "SRFI-105/SRFI-105-curly-infix.scm")
@@ -476,6 +477,7 @@
        Scheme+.source-locations
        SRFI-105.scheme-types
        SRFI-105.racket-types
+       SRFI-105.loops
        Scheme+.parse-square-brackets))
    (extension SRFI-105.chicken-types (source "SRFI-105/chicken-types.scm"))
    (extension

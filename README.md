@@ -19,7 +19,7 @@
     <p style="text-align: center;"><br>
     </p>
     <h1 style="text-align: center;"><b><span style="color: #000099;">Scheme+</span></b><b><span
-          style="color: #999999;"> <font size="+2">version 22.0 for CHICKEN Scheme<br>
+          style="color: #999999;"> <font size="+2">version 22.1 for CHICKEN Scheme<br>
           </font></span></b></h1>
     <p><br>
     </p>
@@ -28,6 +28,14 @@
     The differences are listed below (mainly : &lt;- and := only assign , a variable is defined with &lt;+ , the programs
     are converted by a parser before CHICKEN runs or compiles them , and the libraries of Scheme+ must be compiled).</p>
     <p><b>Other versions:</b> Scheme+ for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket" target="_blank">Racket</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Guile" target="_blank">Guile</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Kawa" target="_blank">Kawa</a> , for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Chez" target="_blank">Chez Scheme</a> and for <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Gambit" target="_blank">Gambit</a>.</p>
+
+<h2><u>Version 22.1:</u></h2>
+<p>The loops for , while and do ... while of Scheme+ are faster with the type annotation : in a region ANNOTATION-ON
+the parser translates them into loops whose variables are arguments , as the do of R7RS , instead of variables modified
+by an assignment at each turn. The program does not change. The new pragmas <b>LOOPS-OFF</b> and <b>LOOPS-ON</b> stop and
+start this translation by region. The conditions and the limits are in <a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>. The same translation
+is in Scheme+ for Racket version 22.1.</p>
+<p>The benchmarks of Scheme+ are in examples/benchmarks.</p>
 
 <h2><u>Version 22.0:</u></h2>
 <p>The new declaration <code>(declare-literal op ...)</code> tells the parser of Scheme+ to leave <code>op</code> as it
@@ -159,14 +167,29 @@ check their arguments (a flonum or a bignum would give a wrong result , silently
 (define (horner x)
   (flonums (x) (fp+ 1.0 (fp* x (fp+ 2.0 (fp* x 3.0))))))
 </pre>
-<p>The times of the benchmarks of Scheme+ (Scheme+/examples/benchmarks of Scheme+ for Racket) compiled by csc -O3 , in
-ms , without the annotation and with it (prefix source / infix source) :</p>
+<p>In a region ANNOTATION-ON the parser translates also the loops for , while and do ... while of Scheme+ , whose
+variables are modified by an assignment at each turn , into loops with arguments , as the do of R7RS (SRFI-105/loops) :</p>
+<pre>
+{sum &lt;+ 0.0}
+(for ({k &lt;+ 0} {k &lt; n} {k := k + 1})
+  {sum := sum + v[k]})
+</pre>
+<p>The variables modified in an if , a when or an inner loop , or used by a lambda , stay assigned ; a loop with break or
+continue is not translated. Limit , as with the do of R7RS : a procedure called in the loop that keeps its continuation
+(call/cc) and goes back to it several times finds the variables as they were at the call. The pragma <b>LOOPS-OFF</b>
+stops this translation , by region as ANNOTATION-OFF , <b>LOOPS-ON</b> starts it again : see
+<a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29" target="_blank">the manual</a>. The test <code>tests/test-loops+.scm</code> (29 checks).</p>
+<p>The times of the benchmarks of Scheme+ (<a href="examples/benchmarks">examples/benchmarks</a> , translated from Scheme+
+for Racket , <b>examples/benchmarks/run-benchmarks.sh</b>) compiled by csc -O3 -no-trace , in ms (the median of 3 elapsed
+times , on the performance cores of the processor) , without the annotation and with it (prefix source / infix source) :</p>
 <table>
 <tr><th></th><th>flonums</th><th>product of matrices</th><th>fixnums (Syracuse)</th><th>trapezoids</th></tr>
-<tr><td>Scheme (without Scheme+)</td><td>760</td><td>980</td><td>1256</td><td>209</td></tr>
-<tr><td>Scheme+ without the annotation</td><td>753 / 822</td><td>953 / 1705</td><td>1239 / 1255</td><td>208 / 212</td></tr>
-<tr><td>Scheme+ with the annotation</td><td>228 / 395</td><td>819 / 801</td><td>328 / 344</td><td>167 / 167</td></tr>
+<tr><td>Scheme (without Scheme+)</td><td>2405</td><td>3546</td><td>4015</td><td>826</td></tr>
+<tr><td>Scheme+ without the annotation</td><td>2490 / 2929</td><td>3460 / 7883</td><td>4161 / 5951</td><td>810 / 1356</td></tr>
+<tr><td>Scheme+ with the annotation</td><td>803 / 919</td><td>2534 / 3906</td><td>1320 / 1271</td><td>582 / 680</td></tr>
 </table>
+<p>Without -no-trace , csc -O3 records each call , a turn of a loop included , for the call history shown after an error
+: an annotated loop is then slower. The checks of the types stay with -no-trace.</p>
 <p>The back propagation example (retropropagation-v2 , short version) runs in 8 s with the annotation and in 133 s
 without it (compiled by csc -O3) : the square brackets of the vectors are written as vector-ref. Compiled with the options
 of the examples (csc -O5 for the program , -O5 without -block for its library) the short versions of retropropagation-v2
@@ -296,8 +319,8 @@ pass , the 7 others are the curly brackets read as infix with precedence , as in
 tests/run-tests.sh --egg (with any of these options) uses the installed egg instead of lib/ and the parsers of the
 directory.
 CHICKEN 6 has no SRFI 64 in its core : the checks of rackunit are counted by tests/rackunit.scm , each failed check is
-displayed with its expected and actual values. 724 checks : 721 pass , the 3 others are known differences of CHICKEN with
-Racket : 2 inexact results ((sin 0) is 0.0) , 1 set! that defines a name. The same with csc -O3. With csc -O5 , 714
+displayed with its expected and actual values. 786 checks : 783 pass , the 3 others are known differences of CHICKEN with
+Racket : 2 inexact results ((sin 0) is 0.0) , 1 set! that defines a name. The same with csc -O3. With csc -O5 , 776
 pass : the 7 more are checks of an error on a wrong type (an annotated procedure given an argument of another type) ,
 that csc -unsafe removes.</p>
 
@@ -316,6 +339,7 @@ SRFI 25) , <b>make sssdyna</b> (compiled) or <b>make sssdyna-script</b> (csi).</
 <li><a href="examples/example-sweet%2B.scm">example-sweet+.scm</a> : a small program written with the sweet-expressions
 (SRFI 110) and the type annotation (the sieve of Eratosthenes , Fibonacci , a product of matrices , Newton ...) ,
 <b>make sweet</b> (compiled) or <b>make sweet-script</b> (csi).</li>
+<li><a href="examples/benchmarks">benchmarks/</a> : the benchmarks of Scheme+ , <b>./run-benchmarks.sh</b>.</li>
 <li>The neural network with N hidden layers and its back propagation , in two versions , each one in its directory
 with its library of matrices and its Makefile (<b>make</b> in examples/ builds them too) ; both use the type annotation
 (ANNOTATION-ON) and the overloading of Scheme+ (no class system) :
