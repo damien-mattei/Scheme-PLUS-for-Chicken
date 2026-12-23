@@ -17,3 +17,4 @@ examples/example-sweet
 *.link
 *.static.o
 scheme-plus.egg.tmp
+examples/benchmarks/r7rs/.bench/
